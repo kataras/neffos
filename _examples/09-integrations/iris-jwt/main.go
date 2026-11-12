@@ -11,7 +11,7 @@
 // No websocket is opened for a bad token.
 //
 // Inside neffos, websocket.GetContext(conn) returns a read-only copy of the
-// Iris context of the handshake request, and jwt.Get(ctx) the claims verified
+// Iris context of the handshake request, and jwt.Get[T](ctx) the claims verified
 // for it. The connection ID comes from them through websocket.Options.IDGenerator,
 // and the chat events read the user the same way, so a client cannot claim to
 // be someone else. GET /token?name=alice signs a short-lived token for
@@ -69,7 +69,7 @@ type userClaims struct {
 
 // userOf returns the verified user of a websocket connection.
 func userOf(c *neffos.Conn) string {
-	claims, _ := jwt.Get(websocket.GetContext(c)).(*userClaims)
+	claims, _ := jwt.Get[*userClaims](websocket.GetContext(c))
 	if claims == nil {
 		return ""
 	}
@@ -143,7 +143,8 @@ func runServer(addr string) {
 		verifier.Verify(func() any { return new(userClaims) }),
 		websocket.New(ws, websocket.Options{
 			IDGenerator: func(ctx iris.Context) string {
-				return jwt.Get(ctx).(*userClaims).Username // the connection ID
+				claims, _ := jwt.Get[*userClaims](ctx)
+				return claims.Username // the connection ID
 			},
 		}),
 	)

@@ -126,7 +126,7 @@ Wiki: [Authentication](https://github.com/kataras/neffos/wiki/Authentication).
 | --- | --- |
 | [iris-jwt](09-integrations/iris-jwt) | neffos inside an Iris v14 app: `middleware/websocket.New` behind the `middleware/jwt` verifier, the verified user read in events with `websocket.GetContext` and `jwt.Get` |
 
-iris-jwt is its own Go module (`09-integrations/iris-jwt/go.mod`) so the shared examples module does not carry the Iris dependency tree. It uses `github.com/kataras/iris/v14`; until v14 is published its go.mod points that import at a sibling `iris-private` checkout, and CI does not build it. Run it from its folder; `go vet` and `go test` from `_examples` do not enter it.
+iris-jwt is its own Go module (`09-integrations/iris-jwt/go.mod`) so the shared examples module does not carry the Iris dependency tree. It uses `github.com/kataras/iris/v14` at the released `v14.0.0`. CI does not build it. Run it from its folder; `go vet` and `go test` from `_examples` do not enter it.
 
 ## The JavaScript client
 
